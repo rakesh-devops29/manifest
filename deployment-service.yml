@@ -13,9 +13,10 @@ kind: Secret
 metadata:
   name: tetris-secret
   namespace: dev
+type: Opaque
 data:
-  username: cmFrZXNoCg==
-  password: cmFrZXNoQDEyMwo=
+  username: cmFrZXNo
+  password: cmFrZXNoQDEyMw==
 
 ---
 apiVersion: apps/v1
@@ -34,15 +35,15 @@ spec:
         app: tetris
     spec:
       containers:
-      - name: tetris
-        image: shaikmustafa/cycle
-        ports:
-        - containerPort: 80 
-        envFrom:
-          - configMapRef:
-              name: tetris-confih
-          - secretRef:
-              name: tetris-secret
+        - name: tetris
+          image: shaikmustafa/cycle
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: tetris-config
+            - secretRef:
+                name: tetris-secret
 
 ---
 apiVersion: v1
@@ -54,7 +55,7 @@ spec:
   selector:
     app: tetris
   ports:
-  - protocol: TCP
-    port: 80                 # Expose port 80
-    targetPort: 80
+    - protocol: TCP
+      port: 80
+      targetPort: 80
   type: LoadBalancer
