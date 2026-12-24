@@ -1,3 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tetris-config
+  namespace: dev
+data:
+  APP_ENV: dev
+  LOG_LEVEL: info
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tetris-secret
+  namespace: dev
+data:
+  username: cmFrZXNoCg==
+  password: cmFrZXNoQDEyMwo=
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -18,7 +37,12 @@ spec:
       - name: tetris
         image: shaikmustafa/cycle
         ports:
-        - containerPort: 80   
+        - containerPort: 80 
+        envFrom:
+          - configMapRef:
+              name: tetris-confih
+          - secretRef:
+              name: tetris-secret
 
 ---
 apiVersion: v1
